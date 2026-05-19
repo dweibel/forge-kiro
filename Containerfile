@@ -8,14 +8,10 @@ RUN npm run build
 
 FROM node:22-slim AS runtime
 WORKDIR /app
-RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends curl grep && rm -rf /var/lib/apt/lists/*
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/dist ./dist
 COPY package.json ./
-
-# The Claude Agent SDK bundles a native binary per platform
-# Ensure the arm64 optional dependency is installed
-RUN npm rebuild @anthropic-ai/claude-agent-sdk-linux-arm64 || true
 
 ENV NODE_ENV=production
 EXPOSE 3100

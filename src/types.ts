@@ -165,7 +165,10 @@ export interface ValidationError {
 export interface ForgeConfig {
   port: number;
   apiKey: string;
-  anthropicApiKey: string;
+  openrouterApiKey: string;
+  openrouterModel: string;
+  openrouterBaseUrl: string;
+  openrouterMaxTokens: number;
   maxConcurrent: number;
   outputRetentionMs: number;
   maxEventsPerTask: number;

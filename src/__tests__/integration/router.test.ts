@@ -30,7 +30,10 @@ const VALID_PAYLOAD = {
 const MINIMAL_CONFIG: ForgeConfig = {
   port: 3100,
   apiKey: TEST_API_KEY,
-  anthropicApiKey: 'sk-ant-test',
+  openrouterApiKey: 'sk-or-test',
+  openrouterModel: 'anthropic/claude-sonnet-4',
+  openrouterBaseUrl: 'https://openrouter.ai/api/v1',
+  openrouterMaxTokens: 16384,
   maxConcurrent: 3,
   outputRetentionMs: 3_600_000,
   maxEventsPerTask: 10_000,

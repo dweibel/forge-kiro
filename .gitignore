@@ -8,7 +8,9 @@ out/
 
 # Environment
 .env
-.env.*
+.env.local
+.env.*.local
+!.env.example
 
 # Kiro
 .kiro/

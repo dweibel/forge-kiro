@@ -7,13 +7,7 @@ import { TaskManager } from './task-manager.js';
 import { HealthMonitor } from './health.js';
 import { createAuthMiddleware } from './middleware/auth.js';
 import { createRouter } from './router.js';
-import type { QueryFunction } from './worker.js';
-
-// ─── Placeholder query function (replaced when Claude Agent SDK is integrated) ─
-
-const placeholderQuery: QueryFunction = () => {
-  throw new Error('SDK not configured');
-};
+import { createOpenRouterQuery } from './openrouter-query.js';
 
 // ─── Bootstrap ───────────────────────────────────────────────────────────────
 
@@ -25,7 +19,10 @@ try {
   process.exit(1);
 }
 
-const taskManager = new TaskManager(config, placeholderQuery);
+// Create the OpenRouter-backed query function
+const queryFn = createOpenRouterQuery(config);
+
+const taskManager = new TaskManager(config, queryFn);
 const healthMonitor = new HealthMonitor(taskManager, '0.1.0');
 
 const app = express();

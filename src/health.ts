@@ -44,7 +44,7 @@ export class HealthMonitor {
     }
 
     // 503 if required env vars are missing
-    if (!process.env.FORGE_API_KEY || !process.env.ANTHROPIC_API_KEY) {
+    if (!process.env.FORGE_API_KEY || !process.env.OPENROUTER_API_KEY) {
       return { unavailable: true, reason: 'Required environment variables missing' };
     }
 

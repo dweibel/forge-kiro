@@ -20,7 +20,10 @@ function makeConfig(tempDir: string, overrides?: Partial<ForgeConfig>): ForgeCon
   return {
     port: 3100,
     apiKey: 'test-key',
-    anthropicApiKey: 'test-anthropic-key',
+    openrouterApiKey: 'sk-or-test',
+    openrouterModel: 'anthropic/claude-sonnet-4',
+    openrouterBaseUrl: 'https://openrouter.ai/api/v1',
+    openrouterMaxTokens: 16384,
     maxConcurrent: 3,
     outputRetentionMs: 60_000,
     maxEventsPerTask: 10_000,
