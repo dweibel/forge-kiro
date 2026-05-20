@@ -1,10 +1,11 @@
 FROM node:22-slim AS builder
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
+RUN npm ci
 COPY tsconfig.json ./
 COPY src/ ./src/
 RUN npm run build
+RUN rm -rf node_modules && npm ci --omit=dev
 
 FROM node:22-slim AS runtime
 WORKDIR /app
