@@ -1,5 +1,5 @@
 // Forge — Express Router
-// Requirements: 1.1, 1.6, 3.1, 3.6, 4.3, 4.4, 4.5, 9.5, 9.6
+// Requirements: 1.1, 1.2, 1.3, 1.6, 2.9, 3.1, 3.6, 4.3, 4.4, 4.5, 6.1, 6.3, 6.5, 9.5, 9.6
 
 import { Router, json } from 'express';
 import type { Request, Response, NextFunction } from 'express';
@@ -7,6 +7,7 @@ import type { TaskManager } from './task-manager.js';
 import type { HealthMonitor, HealthCheckResult } from './health.js';
 import type { ForgeConfig, ExecutionEvent, SSESubscriber } from './types.js';
 import { validatePayload } from './validation.js';
+import { deriveSummary } from './summary.js';
 
 /**
  * Creates the Express router with all Forge API endpoints.
@@ -15,6 +16,7 @@ import { validatePayload } from './validation.js';
  * - POST /tasks — Submit a task
  * - GET /tasks/:id/status — Get task status
  * - GET /tasks/:id/output — Get buffered output
+ * - GET /tasks/:id/summary — AI-optimized task summary (completed/failed only)
  * - GET /tasks/:id/stream — SSE stream with reconnection replay
  * - GET /health — Health check (no auth)
  */
@@ -93,6 +95,35 @@ export function createRouter(
     }
 
     res.status(200).json(output);
+  });
+
+  // ─── GET /tasks/:id/summary — Get AI-optimized task summary ────────────────
+
+  router.get('/tasks/:id/summary', (req: Request, res: Response) => {
+    const id = req.params.id as string;
+    const record = taskManager.getRecord(id);
+
+    if (!record) {
+      res.status(404).json({ error: 'Task not found' });
+      return;
+    }
+
+    const status = record.stateMachine.getStatus();
+
+    if (status === 'accepted' || status === 'running') {
+      res.status(409).json({ error: 'Task is not yet complete' });
+      return;
+    }
+
+    const summary = deriveSummary({
+      id: record.id,
+      status: status as 'completed' | 'failed',
+      outputBuffer: record.outputBuffer,
+      error: record.error,
+      result: record.result,
+    });
+
+    res.status(200).json(summary);
   });
 
   // ─── GET /tasks/:id/stream — SSE stream with reconnection replay ───────────

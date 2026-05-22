@@ -158,6 +158,14 @@ export class TaskManager {
   }
 
   /**
+   * Get the internal task record for summary derivation.
+   * Returns the raw record or undefined if not found.
+   */
+  getRecord(taskId: string): InternalTaskRecord | undefined {
+    return this.tasks.get(taskId);
+  }
+
+  /**
    * Get a stream subscription interface for SSE streaming.
    * Returns subscribe/unsubscribe callbacks for real-time event delivery.
    */
